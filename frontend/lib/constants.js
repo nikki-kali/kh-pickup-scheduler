@@ -28,3 +28,11 @@ export const VERIFY_EMAIL_CONFIRM_API =
   import.meta.env.VITE_VERIFY_EMAIL_CONFIRM_API || 'https://aim-crm-backend.onrender.com/api/verify-email/confirm'
 
 export const EASE_CONFIDENT = [0.16, 1, 0.3, 1]
+
+// Case tracking (pages/TrackCase.jsx): the same aim-crm-backend endpoints the
+// AIM site uses. The backend only shows Kings Highway cases to this page
+// (it checks the request's origin), and never sends KH clients to the AIM site.
+export const TRACK_CASE_API =
+  import.meta.env.VITE_TRACK_CASE_API || 'https://aim-crm-backend.onrender.com/api/track-case'
+export const VERIFY_EMAIL_API =
+  import.meta.env.VITE_VERIFY_EMAIL_API || 'https://aim-crm-backend.onrender.com/api/verify-email'
