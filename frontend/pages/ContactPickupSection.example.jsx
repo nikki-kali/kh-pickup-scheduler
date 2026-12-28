@@ -12,6 +12,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import PickupScheduler from '../components/contact/PickupScheduler'
+import { CONTACT, PRIVACY_URL, TRACK_CASE_URL } from '../lib/constants'
 
 export default function ContactPagePickupSection() {
   const location = useLocation()
@@ -30,11 +31,28 @@ export default function ContactPagePickupSection() {
         Schedule a pickup
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-slate">
-        Tell us where and when — our team will confirm your pickup window.
+        Tell us where and when, and our team will confirm your pickup window.
+      </p>
+      <p className="mx-auto mt-2 max-w-xl text-sm text-slate">
+        Need help? Call{' '}
+        <a href={CONTACT.phoneHref} className="font-medium text-kh-deep underline">
+          {CONTACT.phone}
+        </a>
+        .
       </p>
       <div className="mt-8">
         <PickupScheduler />
       </div>
+      <nav aria-label="More from Kings Highway" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 text-sm">
+        <a href={TRACK_CASE_URL} className="inline-flex min-h-11 items-center font-medium text-kh-deep underline">
+          Track a Case
+        </a>
+        {PRIVACY_URL && (
+          <a href={PRIVACY_URL} className="inline-flex min-h-11 items-center font-medium text-kh-deep underline">
+            Privacy Policy
+          </a>
+        )}
+      </nav>
     </section>
   )
 }

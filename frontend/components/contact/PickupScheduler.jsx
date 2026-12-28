@@ -299,7 +299,7 @@ export default function PickupScheduler() {
         ))}
       </div>
       <p className="mb-5 text-center font-data text-xs uppercase tracking-widest text-slate">
-        Step {step + 1} of {STEPS.length} — {STEPS[step].label}
+        Step {step + 1} of {STEPS.length} · {STEPS[step].label}
       </p>
 
       <form onSubmit={handleSubmit}>
@@ -426,7 +426,7 @@ export default function PickupScheduler() {
                   {errors.pickupDate && <p className="mt-1 text-xs text-red-600">{errors.pickupDate}</p>}
                   {isSameDayCutoff(form.pickupDate) && (
                     <p className="mt-2 text-xs text-slate">
-                      Same-day requests after 11:00 AM are typically scheduled for the next business day —
+                      Same-day requests after 11:00 AM are typically scheduled for the next business day;
                       we&rsquo;ll confirm the actual pickup date with you.
                     </p>
                   )}
@@ -484,7 +484,7 @@ export default function PickupScheduler() {
                         </div>
                         {errors.recurringDays && <p className="mt-1 text-xs text-red-600">{errors.recurringDays}</p>}
                         <p className="mt-3 text-xs text-slate">
-                          No need to call — submit this and we&rsquo;ll set up your recurring schedule with our
+                          No need to call. Submit this and we&rsquo;ll set up your recurring schedule with our
                           courier on our end, then confirm it with you by email. The date and window above are
                           just to get your first pickup started.
                         </p>
@@ -547,7 +547,7 @@ export default function PickupScheduler() {
                     {form.isRecurring && (
                       <>
                         <dt className="text-slate">Recurring</dt>
-                        <dd className="text-ink">Yes — {sortRecurringDays(form.recurringDays).join(', ')}</dd>
+                        <dd className="text-ink">Yes: {sortRecurringDays(form.recurringDays).join(', ')}</dd>
                       </>
                     )}
                     <dt className="text-slate">Cases / boxes</dt>

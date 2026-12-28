@@ -14,7 +14,7 @@ const inputClass =
 
 export default function TrackCase() {
   useEffect(() => {
-    document.title = 'Track Your Case — Kings Highway Dental Laboratory'
+    document.title = 'Track Your Case | Kings Highway Dental Laboratory'
   }, [])
 
   const [trackingCode, setTrackingCode] = useState('')
