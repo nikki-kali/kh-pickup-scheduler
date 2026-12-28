@@ -27,6 +27,15 @@ export const VERIFY_EMAIL_REQUEST_API =
 export const VERIFY_EMAIL_CONFIRM_API =
   import.meta.env.VITE_VERIFY_EMAIL_CONFIRM_API || 'https://aim-crm-backend.onrender.com/api/verify-email/confirm'
 
+// Kings Highway's Privacy Policy. Left null until the policy is approved and
+// published on khdentallab.com: the live site has no privacy page yet, and a
+// link to a missing page would break. Set it to the policy's full URL (for
+// example 'https://khdentallab.com/privacy') to show the link.
+export const PRIVACY_URL = null
+
+// KH's own Track a Case page in this app. Same tab, like every KH link.
+export const TRACK_CASE_URL = '/track-case'
+
 export const EASE_CONFIDENT = [0.16, 1, 0.3, 1]
 
 // Case tracking (pages/TrackCase.jsx): the same aim-crm-backend endpoints the
