@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import MagneticButton from '../MagneticButton' // KH's own magnetic-button primitive, or swap for a plain <button>
 import PickupCalendar from './PickupCalendar'
@@ -16,6 +16,18 @@ import {
 
 const TIME_WINDOWS = ['Morning (8–11 AM)', 'Midday (11 AM–2 PM)', 'Afternoon (2–5 PM)']
 const RECURRING_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+
+// New Year offer 2027: the offer page links here with ?promo=CODE. The code is
+// shown on the form and sent with the request, so staff see it in the CRM and in
+// the notification email and take the discount off the invoice by hand. Stops by
+// itself after Friday, January 29, 2027 (New York). Other codes are ignored.
+const PROMO_CODE = 'KH2027'
+const PROMO_ENDS = Date.parse('2027-01-30T00:00:00-05:00')
+
+function promoFromUrl() {
+  const code = new URLSearchParams(window.location.search).get('promo')
+  return code?.trim().toUpperCase() === PROMO_CODE && Date.now() < PROMO_ENDS ? PROMO_CODE : ''
+}
 
 const STEPS = [
   { key: 'practice', label: 'Practice' },
@@ -98,6 +110,9 @@ export default function PickupScheduler() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [verify, setVerify] = useState(EMPTY_VERIFY) // status: idle | checking | code_required | confirming
+  const [promo, setPromo] = useState('')
+  // In an effect so the first render matches server-rendered HTML.
+  useEffect(() => setPromo(promoFromUrl()), [])
 
   const update = (field) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -194,6 +209,7 @@ export default function PickupScheduler() {
     setStatus('sending')
     const recurringDays = sortRecurringDays(form.recurringDays)
     const message = [
+      ...(promo ? [`PROMO CODE: ${promo} (New Year offer, one use per practice)`] : []),
       `Pickup address: ${form.pickupAddress}`,
       `Preferred date: ${form.pickupDate}`,
       `Preferred time window: ${form.pickupWindow}`,
@@ -222,7 +238,7 @@ export default function PickupScheduler() {
           isRecurring: form.isRecurring,
           recurringDays,
           caseCount: form.caseCount,
-          instructions: form.instructions,
+          instructions: [form.instructions, promo && `New Year offer ${promo} applied`].filter(Boolean).join(' | '),
           verificationToken: form.verificationToken,
           company: form.company,
         }),
@@ -249,6 +265,9 @@ export default function PickupScheduler() {
     return (
       <div className="rounded-2xl border border-kh-teal/15 bg-white/50 p-8 text-center sm:p-10">
         <p className="font-display text-xl font-semibold text-kh-deep">Pickup request sent.</p>
+        {promo && (
+          <p className="mt-2 text-sm font-medium text-kh-deep">Your New Year offer ({promo}) is on this request.</p>
+        )}
         <p className="mx-auto mt-2 max-w-md text-sm text-slate">
           Our team will confirm your pickup window shortly. For anything urgent, call{' '}
           <a href={CONTACT.phoneHref} className="font-medium text-kh-deep underline">
@@ -260,6 +279,7 @@ export default function PickupScheduler() {
           type="button"
           onClick={() => {
             setForm(EMPTY_FORM)
+            setPromo('') // one use per practice
             setErrors({})
             setVerify(EMPTY_VERIFY)
             setDirection(-1)
@@ -276,6 +296,11 @@ export default function PickupScheduler() {
 
   return (
     <div className="mx-auto max-w-xl text-left">
+      {promo && (
+        <div role="status" className="mb-6 rounded-xl border px-4 py-3 text-center text-sm border-kh-teal/30 bg-teal-mist text-kh-deep">
+          <strong className="font-semibold">Your New Year offer is applied.</strong> Code {promo} goes with this pickup request.
+        </div>
+      )}
       {/* Progress */}
       <div className="mb-6 flex items-center justify-center">
         {STEPS.map((s, i) => (
@@ -548,6 +573,12 @@ export default function PickupScheduler() {
                       <>
                         <dt className="text-slate">Recurring</dt>
                         <dd className="text-ink">Yes — {sortRecurringDays(form.recurringDays).join(', ')}</dd>
+                      </>
+                    )}
+                    {promo && (
+                      <>
+                        <dt className="text-slate">Offer</dt>
+                        <dd className="font-medium">New Year offer, code {promo}</dd>
                       </>
                     )}
                     <dt className="text-slate">Cases / boxes</dt>
