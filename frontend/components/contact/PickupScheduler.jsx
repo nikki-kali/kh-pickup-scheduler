@@ -17,16 +17,19 @@ import {
 const TIME_WINDOWS = ['Morning (8–11 AM)', 'Midday (11 AM–2 PM)', 'Afternoon (2–5 PM)']
 const RECURRING_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 
-// New Year offer 2027: the offer page links here with ?promo=CODE. The code is
+// New Year offers 2027: the offer pages link here with ?promo=CODE. The code is
 // shown on the form and sent with the request, so staff see it in the CRM and in
-// the notification email and take the discount off the invoice by hand. Stops by
-// itself after Friday, January 29, 2027 (New York). Other codes are ignored.
-const PROMO_CODE = 'KH2027'
-const PROMO_ENDS = Date.parse('2027-01-30T00:00:00-05:00')
+// the notification email and take the discount off the invoice by hand. Each code
+// stops by itself at the end of its last day (New York). Other codes are ignored.
+const NEW_PRACTICE_CODE = 'KH2027'
+const PROMOS = {
+  [NEW_PRACTICE_CODE]: { label: "15% off a new practice's first case", ends: Date.parse('2027-01-30T00:00:00-05:00') },
+  KHREFER2027: { label: 'one free crown with a case of three or more units, for referring a new practice', ends: Date.parse('2027-02-27T00:00:00-05:00') },
+}
 
 function promoFromUrl() {
-  const code = new URLSearchParams(window.location.search).get('promo')
-  return code?.trim().toUpperCase() === PROMO_CODE && Date.now() < PROMO_ENDS ? PROMO_CODE : ''
+  const code = new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase()
+  return Object.hasOwn(PROMOS, code ?? '') && Date.now() < PROMOS[code].ends ? code : ''
 }
 
 const STEPS = [
@@ -48,6 +51,7 @@ const EMPTY_FORM = {
   recurringDays: [],
   caseCount: '',
   instructions: '',
+  referredBy: '',
   agreeTerms: false,
   verificationToken: null,
   // honeypot — real visitors never see or fill this field
@@ -209,7 +213,8 @@ export default function PickupScheduler() {
     setStatus('sending')
     const recurringDays = sortRecurringDays(form.recurringDays)
     const message = [
-      ...(promo ? [`PROMO CODE: ${promo} (New Year offer, one use per practice)`] : []),
+      ...(promo ? [`PROMO CODE: ${promo} (${PROMOS[promo].label}; one use per practice)`] : []),
+      ...(form.referredBy.trim() ? [`REFERRED BY: ${form.referredBy.trim()} (they get the referral offer)`] : []),
       `Pickup address: ${form.pickupAddress}`,
       `Preferred date: ${form.pickupDate}`,
       `Preferred time window: ${form.pickupWindow}`,
@@ -537,6 +542,21 @@ export default function PickupScheduler() {
                     />
                     {errors.caseCount && <p className="mt-1 text-xs text-red-600">{errors.caseCount}</p>}
                   </div>
+                  {promo === NEW_PRACTICE_CODE && (
+                    <div>
+                      <label htmlFor="referredBy" className="mb-1.5 block text-sm font-medium text-ink">
+                        Who referred you? <span className="font-normal text-slate">(optional)</span>
+                      </label>
+                      <input
+                        id="referredBy"
+                        type="text"
+                        value={form.referredBy}
+                        onChange={update('referredBy')}
+                        placeholder="Practice name"
+                        className={inputClass}
+                      />
+                    </div>
+                  )}
                   <div>
                     <label htmlFor="instructions" className="mb-1.5 block text-sm font-medium text-ink">
                       Special Instructions
@@ -579,6 +599,12 @@ export default function PickupScheduler() {
                       <>
                         <dt className="text-slate">Offer</dt>
                         <dd className="font-medium">New Year offer, code {promo}</dd>
+                        {form.referredBy.trim() && (
+                          <>
+                            <dt className="text-slate">Referred by</dt>
+                            <dd className="text-ink">{form.referredBy.trim()}</dd>
+                          </>
+                        )}
                       </>
                     )}
                     <dt className="text-slate">Cases / boxes</dt>
