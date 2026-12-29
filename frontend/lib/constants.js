@@ -33,6 +33,10 @@ export const VERIFY_EMAIL_CONFIRM_API =
 // example 'https://khdentallab.com/privacy') to show the link.
 export const PRIVACY_URL = null
 
+// The main Kings Highway site, linked from the pickup page so visitors can get
+// back to it. Same tab, like every KH link.
+export const MAIN_SITE_URL = 'https://khdentallab.com/'
+
 // KH's own Track a Case page in this app. Same tab, like every KH link.
 export const TRACK_CASE_URL = '/track-case'
 

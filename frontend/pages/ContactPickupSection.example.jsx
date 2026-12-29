@@ -12,7 +12,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import PickupScheduler from '../components/contact/PickupScheduler'
-import { CONTACT, PRIVACY_URL, TRACK_CASE_URL } from '../lib/constants'
+import { CONTACT, MAIN_SITE_URL, PRIVACY_URL, TRACK_CASE_URL } from '../lib/constants'
 
 export default function ContactPagePickupSection() {
   const location = useLocation()
@@ -26,7 +26,9 @@ export default function ContactPagePickupSection() {
 
   return (
     <section id="schedule-pickup" className="mx-auto mt-16 max-w-6xl scroll-mt-32 px-4 text-center">
-      <img src="/brand/kh-dental-logo.png" alt="Kings Highway Dental Laboratory" className="mx-auto mb-5 h-16 w-auto" />
+      <a href={MAIN_SITE_URL} aria-label="Kings Highway Dental Laboratory home" className="mx-auto mb-5 block w-fit">
+        <img src="/brand/kh-dental-logo.png" alt="Kings Highway Dental Laboratory" className="h-16 w-auto" />
+      </a>
       <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold text-kh-deep">
         Schedule a pickup
       </h2>
@@ -46,6 +48,9 @@ export default function ContactPagePickupSection() {
       <nav aria-label="More from Kings Highway" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 text-sm">
         <a href={TRACK_CASE_URL} className="inline-flex min-h-11 items-center font-medium text-kh-deep underline">
           Track a Case
+        </a>
+        <a href={MAIN_SITE_URL} className="inline-flex min-h-11 items-center font-medium text-kh-deep underline">
+          Back to khdentallab.com
         </a>
         {PRIVACY_URL && (
           <a href={PRIVACY_URL} className="inline-flex min-h-11 items-center font-medium text-kh-deep underline">
